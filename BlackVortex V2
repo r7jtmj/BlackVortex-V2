@@ -1,0 +1,1491 @@
+-- 🔥 [CYBER-VORTEX ULTRA GOD-TIER ENGINE V979 - DOORS MAGNET ADDED] 🔥
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local Camera = workspace.CurrentCamera
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local  player2 = game.Players.LocalPlayer.Character
+
+-- Eski kalıntıları tamamen yok et
+for _, v in pairs(playerGui:GetChildren()) do
+    if v.Name == "BlackVortexV2Menu" then
+        v:Destroy()
+    end
+end
+
+-- Ana Ekran Arayüzü
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BlackVortexV2Menu"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+screenGui.Parent = playerGui
+
+
+
+
+-- 1. ORTA BOYUTA BÜYÜTÜLMÜŞ TAŞIYICI FRAME
+local toggleContainer = Instance.new("Frame")
+toggleContainer.Name = "ToggleContainer"
+toggleContainer.Size = UDim2.new(0, 75, 0, 75)
+toggleContainer.Position = UDim2.new(1, -85, 0, 5)
+toggleContainer.BackgroundTransparency = 1
+toggleContainer.ZIndex = 99
+toggleContainer.Parent = screenGui
+
+-- Etrafta dönen ok katmanı
+local arrowRing = Instance.new("TextLabel")
+arrowRing.Name = "ArrowRing"
+arrowRing.Size = UDim2.new(1, 0, 1, 0)
+arrowRing.BackgroundTransparency = 1
+arrowRing.Font = Enum.Font.GothamBold
+arrowRing.Text = "◜ ◝ ◞ ◟"
+arrowRing.TextSize = 24
+arrowRing.ZIndex = 100
+arrowRing.Parent = toggleContainer
+
+-- Yuvarlak Menü Butonu
+local ToggleButton = Instance.new("ImageButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Size = UDim2.new(0, 46, 0, 46)
+ToggleButton.Position = UDim2.new(0.5, -23, 0.5, -23)
+ToggleButton.BackgroundColor3 = Color3.fromRGB(5, 3, 10)
+ToggleButton.AutoButtonColor = false
+ToggleButton.ZIndex = 101
+ToggleButton.Parent = toggleContainer
+
+
+
+local tCorner = Instance.new("UICorner")
+tCorner.CornerRadius = UDim.new(1, 0)
+tCorner.Parent = ToggleButton
+
+local tStroke = Instance.new("UIStroke")
+tStroke.Thickness = 2.5
+tStroke.Parent = ToggleButton
+
+local rotationConnection
+local currentRotation = 0
+rotationConnection = RunService.RenderStepped:Connect(function(dt)
+    if toggleContainer and toggleContainer.Parent then
+        currentRotation = (currentRotation + 280 * dt) % 360
+        toggleContainer.Rotation = currentRotation
+        ToggleButton.Rotation = -currentRotation
+        
+        local hue = (tick() * 1.0) % 1
+        local rainbowColor = Color3.fromHSV(hue, 1, 1)
+        tStroke.Color = rainbowColor
+        arrowRing.TextColor3 = rainbowColor
+    else
+        rotationConnection:Disconnect()
+    end
+end)
+
+
+
+ToggleButton.MouseEnter:Connect(function()
+    TweenService:Create(ToggleButton, TweenInfo.new(0.15), {Size = UDim2.new(0, 52, 0, 52), Position = UDim2.new(0.5, -26, 0.5, -26)}):Play()
+end)
+ToggleButton.MouseLeave:Connect(function()
+    TweenService:Create(ToggleButton, TweenInfo.new(0.15), {Size = UDim2.new(0, 46, 0, 46), Position = UDim2.new(0.5, -23, 0.5, -23)}):Play()
+end)
+
+-- 2. ANA MENÜ PANELİ
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 420, 0, 280)
+mainFrame.Position = UDim2.new(0.5, -210, 0.5, -140)
+mainFrame.BackgroundColor3 = Color3.fromRGB(8, 2, 12)
+mainFrame.BackgroundTransparency = 0.03
+mainFrame.BorderSizePixel = 0
+mainFrame.Visible = false
+mainFrame.ZIndex = 50
+mainFrame.Parent = screenGui
+
+--coded by ram \/
+local bgimage = Instance.new("ImageLabel")
+bgimage.ZIndex = -3
+bgimage.Size = mainFrame.Size
+bgimage.Name = "bgimage"
+bgimage.BackgroundTransparency = 1
+
+bgimage.Parent = mainFrame
+
+local RaCorner = Instance.new("UICorner")
+RaCorner.CornerRadius = UDim.new(0, 14)
+RaCorner.Parent = bgimage
+
+--coded by ram /\
+
+local fCorner = Instance.new("UICorner")
+fCorner.CornerRadius = UDim.new(0, 14)
+fCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Thickness = 3
+mainStroke.Parent = mainFrame
+
+local menuGradient = Instance.new("UIGradient")
+menuGradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(45, 10, 65)),
+    ColorSequenceKeypoint.new(0.4, Color3.fromRGB(15, 3, 20)),
+    ColorSequenceKeypoint.new(0.7, Color3.fromRGB(75, 12, 35)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(3, 2, 8))
+})
+menuGradient.Rotation = 45
+menuGradient.Parent = mainFrame
+
+local bgLightningGlow = Instance.new("TextLabel")
+bgLightningGlow.Name = "BgLightningGlow"
+bgLightningGlow.Size = UDim2.new(1, 0, 1, 0)
+bgLightningGlow.BackgroundTransparency = 1
+bgLightningGlow.Font = Enum.Font.GothamBold
+bgLightningGlow.Text = ""
+bgLightningGlow.TextSize = 320
+bgLightningGlow.TextTransparency = 0.45
+bgLightningGlow.ZIndex = 51
+bgLightningGlow.Parent = mainFrame
+
+local bgLightning = Instance.new("TextLabel")
+bgLightning.Name = "BgLightning"
+bgLightning.Size = UDim2.new(1, 0, 1, 0)
+bgLightning.BackgroundTransparency = 1
+bgLightning.Font = Enum.Font.GothamBold
+bgLightning.Text = ""
+bgLightning.TextSize = 290
+bgLightning.TextTransparency = 0.55
+bgLightning.ZIndex = 52
+bgLightning.Parent = mainFrame
+
+local animatedStrokes = {}
+table.insert(animatedStrokes, mainStroke)
+
+-- ÜST BAŞLIK
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 35)
+topBar.BackgroundColor3 = Color3.fromRGB(15, 4, 18)
+topBar.BackgroundTransparency = 0.2
+topBar.BorderSizePixel = 0
+topBar.ZIndex = 55
+topBar.Parent = mainFrame
+
+local tbCorner = Instance.new("UICorner")
+tbCorner.CornerRadius = UDim.new(0, 14)
+tbCorner.Parent = topBar
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(0, 160, 1, 0)
+titleLabel.Position = UDim2.new(0, 12, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.Text = "⚡ BlackVortex V2"
+titleLabel.TextColor3 = Color3.fromRGB(255, 30, 80)
+titleLabel.TextSize = 12
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.ZIndex = 56
+titleLabel.Parent = topBar
+
+
+-- QUANTUM PING & FPS GÖSTERGESİ
+local statsContainer = Instance.new("Frame")
+statsContainer.Name = "StatsContainer"
+statsContainer.Size = UDim2.new(0, 150, 0, 24)
+statsContainer.Position = UDim2.new(0, 155, 0, 5)
+statsContainer.BackgroundColor3 = Color3.fromRGB(8, 2, 10)
+statsContainer.BackgroundTransparency = 0.2
+statsContainer.BorderSizePixel = 0
+statsContainer.ZIndex = 56
+statsContainer.Parent = topBar
+
+local subTitleLabel = Instance.new("TextLabel")
+subTitleLabel.Name = "MenuSubTitle"
+subTitleLabel.Parent = topBar 
+subTitleLabel.Size = UDim2.new(1, 0, 0, 15) -- Boyutu küçük tutuldu
+subTitleLabel.Position = UDim2.new(0, 0, 0, -25) -- İsmin hemen altına denk gelmesi için Y pozisyonu ayarlandı
+subTitleLabel.Text = "Made by xERMCx Coding Assistance by Ramster"
+subTitleLabel.TextColor3 = Color3.fromRGB(170, 170, 170) -- Gri ve şık bir renk
+subTitleLabel.TextSize = 11 -- Yazı boyutunu minik yaptık
+subTitleLabel.Font = Enum.Font.Gotham
+subTitleLabel.BackgroundTransparency = 1
+
+local scCorner = Instance.new("UICorner")
+scCorner.CornerRadius = UDim.new(0, 6)
+scCorner.Parent = statsContainer
+
+local scStroke = Instance.new("UIStroke")
+scStroke.Thickness = 1.5
+scStroke.Parent = statsContainer
+table.insert(animatedStrokes, scStroke)
+
+local statsLabel = Instance.new("TextLabel")
+statsLabel.Name = "StatsLabel"
+statsLabel.Size = UDim2.new(1, 0, 1, 0)
+statsLabel.BackgroundTransparency = 1
+statsLabel.Font = Enum.Font.GothamBold
+statsLabel.Text = "⚡ 60 FPS | 🚀 0ms"
+statsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+statsLabel.TextSize = 10
+statsLabel.ZIndex = 57
+statsLabel.Parent = statsContainer
+
+local lastUpdate = 0
+local frameCount = 0
+local currentFps = 60
+
+RunService.RenderStepped:Connect(function(dt)
+    frameCount = frameCount + 1
+    local now = tick()
+    if now - lastUpdate >= 0.5 then
+        currentFps = math.floor(frameCount / (now - lastUpdate) + 0.5)
+        frameCount = 0
+        lastUpdate = now
+        
+        local pingVal = 0
+        pcall(function()
+            pingVal = math.floor(player:GetNetworkPing() * 1000 + 0.5)
+        end)
+        
+        local pingEmoji = "🚀"
+        if pingVal > 150 then pingEmoji = "⚠️" elseif pingVal > 250 then pingEmoji = "❌" end
+        statsLabel.Text = string.format("⚡ %d FPS | %s %dms", currentFps, pingEmoji, pingVal)
+    end
+end)
+
+-- Çıkış Butonu
+local xButton = Instance.new("TextButton")
+xButton.Size = UDim2.new(0, 26, 0, 20)
+xButton.Position = UDim2.new(1, -32, 0, 7)
+xButton.BackgroundColor3 = Color3.fromRGB(255, 30, 60)
+xButton.Font = Enum.Font.GothamBold
+xButton.Text = "X"
+xButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+xButton.TextSize = 10
+xButton.ZIndex = 56
+xButton.Parent = topBar
+
+local xbCorner = Instance.new("UICorner")
+xbCorner.CornerRadius = UDim.new(0, 5)
+xbCorner.Parent = xButton
+
+xButton.Activated:Connect(function()
+    mainFrame.Visible = false
+end)
+
+-- 3. SOL SEKME PANELİ
+local sidebar = Instance.new("Frame")
+sidebar.Name = "Sidebar"
+sidebar.Size = UDim2.new(0, 110, 1, -35)
+sidebar.Position = UDim2.new(0, 0, 0, 35)
+sidebar.BackgroundColor3 = Color3.fromRGB(10, 3, 14)
+sidebar.BackgroundTransparency = 0.4
+sidebar.BorderSizePixel = 0
+sidebar.ZIndex = 55
+sidebar.Parent = mainFrame
+
+local function createTabButton(name, posY, text)
+    local btn = Instance.new("TextButton")
+    btn.Name = name
+    btn.Size = UDim2.new(1, -10, 0, 30)
+    btn.Position = UDim2.new(0, 5, 0, posY)
+    btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    btn.BackgroundTransparency = 0.3
+    btn.Font = Enum.Font.GothamBold
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(255, 50, 80)
+    btn.TextSize = 11
+    btn.TextXAlignment = Enum.TextXAlignment.Left
+    btn.ZIndex = 56
+    btn.Parent = sidebar
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = btn
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Thickness = 1.5
+    stroke.Parent = btn
+    table.insert(animatedStrokes, stroke)
+
+    return btn
+end
+
+local tab1Btn = createTabButton("Tab1", 10, "  ⚡ General")
+local tab2Btn = createTabButton("Tab2", 45, "  👹 Hub")
+local tab3Btn = createTabButton("Tab3", 80, "  🛡️ FE Scripts")
+local tab4Btn = createTabButton("Tab4", 115, "  🎮 Games")
+
+-- 4. SAĞ İÇERİK ALANLARI
+local contentArea = Instance.new("Frame")
+contentArea.Name = "ContentArea"
+contentArea.Size = UDim2.new(1, -110, 1, -35)
+contentArea.Position = UDim2.new(0, 110, 0, 35)
+contentArea.BackgroundTransparency = 1
+contentArea.ZIndex = 55
+contentArea.Parent = mainFrame
+
+local container1 = Instance.new("ScrollingFrame")
+container1.Size = UDim2.new(1, 0, 1, 0)
+container1.BackgroundTransparency = 1
+container1.CanvasSize = UDim2.new(0, 0, 0, 500)
+container1.ScrollBarThickness = 3
+container1.Visible = true
+container1.ZIndex = 99
+container1.Parent = contentArea
+
+local container2 = Instance.new("ScrollingFrame")
+container2.Size = UDim2.new(1, 0, 1, 0)
+container2.BackgroundTransparency = 1
+container2.CanvasSize = UDim2.new(0, 0, 0, 500)
+container2.ScrollBarThickness = 3
+container2.Visible = false
+container2.ZIndex = 99
+container2.Parent = contentArea
+
+local container3 = Instance.new("ScrollingFrame")
+container3.Size = UDim2.new(1, 0, 1, 0)
+container3.BackgroundTransparency = 1
+container3.CanvasSize = UDim2.new(0, 0, 0, 500)
+container3.ScrollBarThickness = 3
+container3.Visible = false
+container3.ZIndex = 99
+container3.Parent = contentArea
+
+local container4 = Instance.new("ScrollingFrame")
+container4.Size = UDim2.new(1, 0, 1, 0)
+container4.BackgroundTransparency = 1
+container4.CanvasSize = UDim2.new(0, 0, 0, 390)
+container4.ScrollBarThickness = 3
+container4.Visible = false
+container4.ZIndex = 99
+container4.Parent = contentArea
+
+-- 5. EVADE ÖZEL OYUN ALT EKRANI
+local evadeSubScreen = Instance.new("ScrollingFrame")
+evadeSubScreen.Name = "EvadeSubScreen"
+evadeSubScreen.Size = UDim2.new(1, 0, 1, 0)
+evadeSubScreen.BackgroundTransparency = 1
+evadeSubScreen.CanvasSize = UDim2.new(0, 0, 0, 200)
+evadeSubScreen.ScrollBarThickness = 3
+evadeSubScreen.Visible = false
+evadeSubScreen.ZIndex = 58
+evadeSubScreen.Parent = contentArea
+
+local backButton = Instance.new("TextButton")
+backButton.Size = UDim2.new(0, 85, 0, 28)
+backButton.Position = UDim2.new(0, 8, 0, 8)
+backButton.BackgroundColor3 = Color3.fromRGB(40, 10, 25)
+backButton.Font = Enum.Font.GothamBold
+backButton.Text = "← GERİ"
+backButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+backButton.TextSize = 10
+backButton.ZIndex = 59
+backButton.Parent = evadeSubScreen
+
+local bbCorner = Instance.new("UICorner")
+bbCorner.CornerRadius = UDim.new(0, 6)
+bbCorner.Parent = backButton
+
+local bbStroke = Instance.new("UIStroke")
+bbStroke.Thickness = 1.5
+bbStroke.Parent = backButton
+table.insert(animatedStrokes, bbStroke)
+
+local codexKeyButton = Instance.new("TextButton")
+codexKeyButton.Size = UDim2.new(0, 285, 0, 30)
+codexKeyButton.Position = UDim2.new(0, 8, 0, 46)
+codexKeyButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+codexKeyButton.BackgroundTransparency = 0.3
+codexKeyButton.Font = Enum.Font.GothamBold
+codexKeyButton.Text = "  codex hub key:imgayirl"
+codexKeyButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+codexKeyButton.TextSize = 10
+codexKeyButton.TextXAlignment = Enum.TextXAlignment.Left
+codexKeyButton.ZIndex = 59
+codexKeyButton.Parent = evadeSubScreen
+
+local ckbCorner = Instance.new("UICorner")
+ckbCorner.CornerRadius = UDim.new(0, 6)
+ckbCorner.Parent = codexKeyButton
+
+local ckbStroke = Instance.new("UIStroke")
+ckbStroke.Thickness = 1.5
+ckbStroke.Parent = codexKeyButton
+table.insert(animatedStrokes, ckbStroke)
+
+local voidButton = Instance.new("TextButton")
+voidButton.Size = UDim2.new(0, 285, 0, 30)
+voidButton.Position = UDim2.new(0, 8, 0, 82)
+voidButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+voidButton.BackgroundTransparency = 0.3
+voidButton.Font = Enum.Font.GothamBold
+voidButton.Text = "  void"
+voidButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+voidButton.TextSize = 10
+voidButton.TextXAlignment = Enum.TextXAlignment.Left
+voidButton.ZIndex = 59
+voidButton.Parent = evadeSubScreen
+
+local vbCorner = Instance.new("UICorner")
+vbCorner.CornerRadius = UDim.new(0, 6)
+vbCorner.Parent = voidButton
+
+local vbStroke = Instance.new("UIStroke")
+vbStroke.Thickness = 1.5
+vbStroke.Parent = voidButton
+table.insert(animatedStrokes, vbStroke)
+
+local luminaryButton = Instance.new("TextButton")
+luminaryButton.Size = UDim2.new(0, 285, 0, 30)
+luminaryButton.Position = UDim2.new(0, 8, 0, 118)
+luminaryButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+luminaryButton.BackgroundTransparency = 0.3
+luminaryButton.Font = Enum.Font.GothamBold
+luminaryButton.Text = "  luminary x rize hub"
+luminaryButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+luminaryButton.TextSize = 10
+luminaryButton.TextXAlignment = Enum.TextXAlignment.Left
+luminaryButton.ZIndex = 59
+luminaryButton.Parent = evadeSubScreen
+
+local lbCorner = Instance.new("UICorner")
+lbCorner.CornerRadius = UDim.new(0, 6)
+lbCorner.Parent = luminaryButton
+
+local lbStroke = Instance.new("UIStroke")
+lbStroke.Thickness = 1.5
+lbStroke.Parent = luminaryButton
+table.insert(animatedStrokes, lbStroke)
+
+local whakizashiButton = Instance.new("TextButton")
+whakizashiButton.Size = UDim2.new(0, 285, 0, 30)
+whakizashiButton.Position = UDim2.new(0, 8, 0, 154)
+whakizashiButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+whakizashiButton.BackgroundTransparency = 0.3
+whakizashiButton.Font = Enum.Font.GothamBold
+whakizashiButton.Text = "  whakizashi HUB"
+whakizashiButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+whakizashiButton.TextSize = 10
+whakizashiButton.TextXAlignment = Enum.TextXAlignment.Left
+whakizashiButton.ZIndex = 59
+whakizashiButton.Parent = evadeSubScreen
+
+local ckbCorner = Instance.new("UICorner")
+ckbCorner.CornerRadius = UDim.new(0, 6)
+ckbCorner.Parent = whakizashiButton
+
+local ckbStroke = Instance.new("UIStroke")
+ckbStroke.Thickness = 1.5
+ckbStroke.Parent = whakizashiButton
+table.insert(animatedStrokes, ckbStroke)
+
+local whakizashi2Button = Instance.new("TextButton")
+whakizashi2Button.Size = UDim2.new(0, 285, 0, 30)
+whakizashi2Button.Position = UDim2.new(0, 8, 0, 190)
+whakizashi2Button.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+whakizashi2Button.BackgroundTransparency = 0.3
+whakizashi2Button.Font = Enum.Font.GothamBold
+whakizashi2Button.Text = "  whakizashi HUB V2"
+whakizashi2Button.TextColor3 = Color3.fromRGB(255, 50, 80)
+whakizashi2Button.TextSize = 10
+whakizashi2Button.TextXAlignment = Enum.TextXAlignment.Left
+whakizashi2Button.ZIndex = 59
+whakizashi2Button.Parent = evadeSubScreen
+
+local ckbCorner = Instance.new("UICorner")
+ckbCorner.CornerRadius = UDim.new(0, 6)
+ckbCorner.Parent = whakizashi2Button
+
+local ckbStroke = Instance.new("UIStroke")
+ckbStroke.Thickness = 1.5
+ckbStroke.Parent = whakizashi2Button
+table.insert(animatedStrokes, ckbStroke)
+
+local ckbCorner = Instance.new("UICorner")
+ckbCorner.CornerRadius = UDim.new(0, 6)
+ckbCorner.Parent = ICEHUBButton
+
+local ckbStroke = Instance.new("UIStroke")
+ckbStroke.Thickness = 1.5
+ckbStroke.Parent = ICEHUBButton
+table.insert(animatedStrokes, ckbStroke)
+
+-- 6. STEAL A BRAINROT ÖZEL OYUN ALT EKRANI
+local brainrotSubScreen = Instance.new("ScrollingFrame")
+brainrotSubScreen.Name = "BrainrotSubScreen"
+brainrotSubScreen.Size = UDim2.new(1, 0, 1, 0)
+brainrotSubScreen.BackgroundTransparency = 1
+brainrotSubScreen.CanvasSize = UDim2.new(0, 0, 0, 100)
+brainrotSubScreen.ScrollBarThickness = 3
+brainrotSubScreen.Visible = false
+brainrotSubScreen.ZIndex = 58
+brainrotSubScreen.Parent = contentArea
+
+local brainrotBackButton = Instance.new("TextButton")
+brainrotBackButton.Size = UDim2.new(0, 85, 0, 28)
+brainrotBackButton.Position = UDim2.new(0, 8, 0, 8)
+brainrotBackButton.BackgroundColor3 = Color3.fromRGB(40, 10, 25)
+brainrotBackButton.Font = Enum.Font.GothamBold
+brainrotBackButton.Text = "← GERİ"
+brainrotBackButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+brainrotBackButton.TextSize = 10
+brainrotBackButton.ZIndex = 59
+brainrotBackButton.Parent = brainrotSubScreen
+
+local brBbCorner = Instance.new("UICorner")
+brBbCorner.CornerRadius = UDim.new(0, 6)
+brBbCorner.Parent = brainrotBackButton
+
+local brBbStroke = Instance.new("UIStroke")
+brBbStroke.Thickness = 1.5
+brBbStroke.Parent = brainrotBackButton
+table.insert(animatedStrokes, brBbStroke)
+
+local dhuutaiButton = Instance.new("TextButton")
+dhuutaiButton.Size = UDim2.new(0, 285, 0, 30)
+dhuutaiButton.Position = UDim2.new(0, 8, 0, 46)
+dhuutaiButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+dhuutaiButton.BackgroundTransparency = 0.3
+dhuutaiButton.Font = Enum.Font.GothamBold
+dhuutaiButton.Text = "  dhuutai hub"
+dhuutaiButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+dhuutaiButton.TextSize = 10
+dhuutaiButton.TextXAlignment = Enum.TextXAlignment.Left
+dhuutaiButton.ZIndex = 59
+dhuutaiButton.Parent = brainrotSubScreen
+
+local dhCorner = Instance.new("UICorner")
+dhCorner.CornerRadius = UDim.new(0, 6)
+dhCorner.Parent = dhuutaiButton
+
+local dhStroke = Instance.new("UIStroke")
+dhStroke.Thickness = 1.5
+dhStroke.Parent = dhuutaiButton
+table.insert(animatedStrokes, dhStroke)
+
+-- 7. BROOKHAVEN ÖZEL OYUN ALT EKRANI
+local brookhavenSubScreen = Instance.new("ScrollingFrame")
+brookhavenSubScreen.Name = "BrookhavenSubScreen"
+brookhavenSubScreen.Size = UDim2.new(1, 0, 1, 0)
+brookhavenSubScreen.BackgroundTransparency = 1
+brookhavenSubScreen.CanvasSize = UDim2.new(0, 0, 0, 140)
+brookhavenSubScreen.ScrollBarThickness = 3
+brookhavenSubScreen.Visible = false
+brookhavenSubScreen.ZIndex = 58
+brookhavenSubScreen.Parent = contentArea
+
+local brookhavenBackButton = Instance.new("TextButton")
+brookhavenBackButton.Size = UDim2.new(0, 85, 0, 28)
+brookhavenBackButton.Position = UDim2.new(0, 8, 0, 8)
+brookhavenBackButton.BackgroundColor3 = Color3.fromRGB(40, 10, 25)
+brookhavenBackButton.Font = Enum.Font.GothamBold
+brookhavenBackButton.Text = "← GERİ"
+brookhavenBackButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+brookhavenBackButton.TextSize = 10
+brookhavenBackButton.ZIndex = 59
+brookhavenBackButton.Parent = brookhavenSubScreen
+
+local bhBbCorner = Instance.new("UICorner")
+bhBbCorner.CornerRadius = UDim.new(0, 6)
+bhBbCorner.Parent = brookhavenBackButton
+
+local bhBbStroke = Instance.new("UIStroke")
+bhBbStroke.Thickness = 1.5
+bhBbStroke.Parent = brookhavenBackButton
+table.insert(animatedStrokes, bhBbStroke)
+
+local skyboxGuiButton = Instance.new("TextButton")
+skyboxGuiButton.Size = UDim2.new(0, 285, 0, 30)
+skyboxGuiButton.Position = UDim2.new(0, 8, 0, 46)
+skyboxGuiButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+skyboxGuiButton.BackgroundTransparency = 0.3
+skyboxGuiButton.Font = Enum.Font.GothamBold
+skyboxGuiButton.Text = "  skybox GUI"
+skyboxGuiButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+skyboxGuiButton.TextSize = 10
+skyboxGuiButton.TextXAlignment = Enum.TextXAlignment.Left
+skyboxGuiButton.ZIndex = 59
+skyboxGuiButton.Parent = brookhavenSubScreen
+
+local sgCorner = Instance.new("UICorner")
+sgCorner.CornerRadius = UDim.new(0, 6)
+sgCorner.Parent = skyboxGuiButton
+
+local sgStroke = Instance.new("UIStroke")
+sgStroke.Thickness = 1.5
+sgStroke.Parent = skyboxGuiButton
+table.insert(animatedStrokes, sgStroke)
+
+local lyraPanelButton = Instance.new("TextButton")
+lyraPanelButton.Size = UDim2.new(0, 285, 0, 30)
+lyraPanelButton.Position = UDim2.new(0, 8, 0, 82)
+lyraPanelButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+lyraPanelButton.BackgroundTransparency = 0.3
+lyraPanelButton.Font = Enum.Font.GothamBold
+lyraPanelButton.Text = "  lyrapanel"
+lyraPanelButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+lyraPanelButton.TextSize = 10
+lyraPanelButton.TextXAlignment = Enum.TextXAlignment.Left
+lyraPanelButton.ZIndex = 59
+lyraPanelButton.Parent = brookhavenSubScreen
+
+local lpCorner = Instance.new("UICorner")
+lpCorner.CornerRadius = UDim.new(0, 6)
+lpCorner.Parent = lyraPanelButton
+
+local lpStroke = Instance.new("UIStroke")
+lpStroke.Thickness = 1.5
+lpStroke.Parent = lyraPanelButton
+table.insert(animatedStrokes, lpStroke)
+
+local ICEHUBButton = Instance.new("TextButton")
+ICEHUBButton.Size = UDim2.new(0, 285, 0, 30)
+ICEHUBButton.Position = UDim2.new(0, 8, 0, 118)
+ICEHUBButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+ICEHUBButton.BackgroundTransparency = 0.3
+ICEHUBButton.Font = Enum.Font.GothamBold
+ICEHUBButton.Text = "  ICEHUB"
+ICEHUBButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+ICEHUBButton.TextSize = 10
+ICEHUBButton.TextXAlignment = Enum.TextXAlignment.Left
+ICEHUBButton.ZIndex = 59
+ICEHUBButton.Parent = brookhavenSubScreen
+
+local lpCorner = Instance.new("UICorner")
+lpCorner.CornerRadius = UDim.new(0, 6)
+lpCorner.Parent = ICEHUBButton
+
+local lpStroke = Instance.new("UIStroke")
+lpStroke.Thickness = 1.5
+lpStroke.Parent = ICEHUBButton
+table.insert(animatedStrokes, lpStroke)
+
+local SANDERButton = Instance.new("TextButton")
+SANDERButton.Size = UDim2.new(0, 285, 0, 30)
+SANDERButton.Position = UDim2.new(0, 8, 0, 154)
+SANDERButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+SANDERButton.BackgroundTransparency = 0.3
+SANDERButton.Font = Enum.Font.GothamBold
+SANDERButton.Text = "  SanderX"
+SANDERButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+SANDERButton.TextSize = 10
+SANDERButton.TextXAlignment = Enum.TextXAlignment.Left
+SANDERButton.ZIndex = 59
+SANDERButton.Parent = brookhavenSubScreen
+
+local lpCorner = Instance.new("UICorner")
+lpCorner.CornerRadius = UDim.new(0, 6)
+lpCorner.Parent = SANDERButton
+
+local lpStroke = Instance.new("UIStroke")
+lpStroke.Thickness = 1.5
+lpStroke.Parent = SANDERButton
+table.insert(animatedStrokes, lpStroke)
+
+-- 8. DOORS ÖZEL OYUN ALT EKRANI (MAGNET EKLENDİ - CANVAS BOYUTU GÜNCELLENDİ)
+local doorsSubScreen = Instance.new("ScrollingFrame")
+doorsSubScreen.Name = "DoorsSubScreen"
+doorsSubScreen.Size = UDim2.new(1, 0, 1, 0)
+doorsSubScreen.BackgroundTransparency = 1
+doorsSubScreen.CanvasSize = UDim2.new(0, 0, 0, 140)
+doorsSubScreen.ScrollBarThickness = 3
+doorsSubScreen.Visible = false
+doorsSubScreen.ZIndex = 58
+doorsSubScreen.Parent = contentArea
+
+local doorsBackButton = Instance.new("TextButton")
+doorsBackButton.Size = UDim2.new(0, 85, 0, 28)
+doorsBackButton.Position = UDim2.new(0, 8, 0, 8)
+doorsBackButton.BackgroundColor3 = Color3.fromRGB(40, 10, 25)
+doorsBackButton.Font = Enum.Font.GothamBold
+doorsBackButton.Text = "← GERİ"
+doorsBackButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+doorsBackButton.TextSize = 10
+doorsBackButton.ZIndex = 59
+doorsBackButton.Parent = doorsSubScreen
+
+local doorsBbCorner = Instance.new("UICorner")
+doorsBbCorner.CornerRadius = UDim.new(0, 6)
+doorsBbCorner.Parent = doorsBackButton
+
+local doorsBbStroke = Instance.new("UIStroke")
+doorsBbStroke.Thickness = 1.5
+doorsBbStroke.Parent = doorsBackButton
+table.insert(animatedStrokes, doorsBbStroke)
+
+local msPaintButton = Instance.new("TextButton")
+msPaintButton.Size = UDim2.new(0, 285, 0, 30)
+msPaintButton.Position = UDim2.new(0, 8, 0, 46)
+msPaintButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+msPaintButton.BackgroundTransparency = 0.3
+msPaintButton.Font = Enum.Font.GothamBold
+msPaintButton.Text = "  MS paint"
+msPaintButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+msPaintButton.TextSize = 10
+msPaintButton.TextXAlignment = Enum.TextXAlignment.Left
+msPaintButton.ZIndex = 59
+msPaintButton.Parent = doorsSubScreen
+
+local mspCorner = Instance.new("UICorner")
+mspCorner.CornerRadius = UDim.new(0, 6)
+mspCorner.Parent = msPaintButton
+
+local mspStroke = Instance.new("UIStroke")
+mspStroke.Thickness = 1.5
+mspStroke.Parent = msPaintButton
+table.insert(animatedStrokes, mspStroke)
+
+-- YENİ EKLENEN MAGNET BUTONU
+local magnetButton = Instance.new("TextButton")
+magnetButton.Size = UDim2.new(0, 285, 0, 30)
+magnetButton.Position = UDim2.new(0, 8, 0, 82)
+magnetButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+magnetButton.BackgroundTransparency = 0.3
+magnetButton.Font = Enum.Font.GothamBold
+magnetButton.Text = "  Magnet"
+magnetButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+magnetButton.TextSize = 10
+magnetButton.TextXAlignment = Enum.TextXAlignment.Left
+magnetButton.ZIndex = 59
+magnetButton.Parent = doorsSubScreen
+
+local mgCorner = Instance.new("UICorner")
+mgCorner.CornerRadius = UDim.new(0, 6)
+mgCorner.Parent = magnetButton
+
+local mgStroke = Instance.new("UIStroke")
+mgStroke.Thickness = 1.5
+mgStroke.Parent = magnetButton
+table.insert(animatedStrokes, mgStroke)
+
+-- Sekme Geçiş Kodları
+tab1Btn.Activated:Connect(function()
+    container1.Visible = true container2.Visible = false container3.Visible = false container4.Visible = false evadeSubScreen.Visible = false brainrotSubScreen.Visible = false brookhavenSubScreen.Visible = false doorsSubScreen.Visible = false
+    tab1Btn.BackgroundColor3 = Color3.fromRGB(50, 12, 60)
+    tab2Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab3Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab4Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+end)
+
+tab2Btn.Activated:Connect(function()
+    container1.Visible = false container2.Visible = true container3.Visible = false container4.Visible = false evadeSubScreen.Visible = false brainrotSubScreen.Visible = false brookhavenSubScreen.Visible = false doorsSubScreen.Visible = false
+    tab2Btn.BackgroundColor3 = Color3.fromRGB(50, 12, 60)
+    tab1Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab3Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab4Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+end)
+
+tab3Btn.Activated:Connect(function()
+    container1.Visible = false container2.Visible = false container3.Visible = true container4.Visible = false evadeSubScreen.Visible = false brainrotSubScreen.Visible = false brookhavenSubScreen.Visible = false doorsSubScreen.Visible = false
+    tab3Btn.BackgroundColor3 = Color3.fromRGB(50, 12, 60)
+    tab1Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab2Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab4Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+end)
+
+tab4Btn.Activated:Connect(function()
+    container1.Visible = false container2.Visible = false container3.Visible = false container4.Visible = true evadeSubScreen.Visible = false brainrotSubScreen.Visible = false brookhavenSubScreen.Visible = false doorsSubScreen.Visible = false
+    tab4Btn.BackgroundColor3 = Color3.fromRGB(50, 12, 60)
+    tab1Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab2Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+    tab3Btn.BackgroundColor3 = Color3.fromRGB(30, 8, 35)
+end)
+
+tab1Btn.BackgroundColor3 = Color3.fromRGB(50, 12, 60)
+
+local function createContentButton(parent, posY, text)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0, 285, 0, 30)
+    btn.Position = UDim2.new(0, 8, 0, posY)
+    btn.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+    btn.BackgroundTransparency = 0.3
+    btn.Font = Enum.Font.GothamBold
+    btn.Text = "  " .. text
+    btn.TextColor3 = Color3.fromRGB(255, 50, 80)
+    btn.TextSize = 10
+    btn.TextXAlignment = Enum.TextXAlignment.Left
+    btn.ZIndex = 56
+    btn.Parent = parent
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = btn
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Thickness = 1.5
+    stroke.Parent = btn
+    table.insert(animatedStrokes, stroke)
+
+    return btn
+end
+
+-- SEKME 1 (General)
+local invisButton = createContentButton(container1, 8, "GÖRÜNMEZLİK (Invisibility)")
+local flyButton = createContentButton(container1, 42, "UÇ (FLY)")
+local flyV1Button = createContentButton(container1, 76, "UÇMA V1")
+local flyV2Button = createContentButton(container1, 110, "UÇMA V2")
+local touchFlyButton = createContentButton(container1, 144, "dokunup uçurma")
+local antiTouchFlyButton = createContentButton(container1, 178, "anti dokunup uçma")
+local f3xButton = createContentButton(container1, 212, "F3X")
+local boxEspButton = createContentButton(container1, 246, "⚡ HIZLI & PARLAK 3D ESP + TRACER")
+local fullBrightButton = createContentButton(container1, 280, "☀️ FULL BRIGHT (Gece Görüşü)")
+local noclipButton = createContentButton(container1, 314, "NoClip")
+local keyboardButton = createContentButton(container1, 348, "Keyboard")
+local R6Button = createContentButton(container1, 382, "R6 Converter")
+local wallButton = createContentButton(container1, 416, "WallHop")
+
+-- SEKME 2 (Hub)
+local ghostHubButton = createContentButton(container2, 8, "GHOST HUB")
+local reanimateButton = createContentButton(container2, 42, "uhhhhhh reanimate")
+local myxHubButton = createContentButton(container2, 76, "MYX HUB")
+local lalolHubButton = createContentButton(container2, 110, "lalol hub backdoor")
+local feHumanHubButton = createContentButton(container2, 144, "FE human Hub")
+local ultimateTrollingButton = createContentButton(container2, 178, "ULTIMATE TROLLING GUI")
+local fluidUniversalButton = createContentButton(container2, 212, "fluid universal")
+local lfsHUBButton = createContentButton(container2, 246, "LfsHUB")
+local coolButton = createContentButton(container2, 280, "C00lGU1")
+
+-- SEKME 3 (FE Scripts)
+local banHammerButton = createContentButton(container3, 8, "BAN HAMMER")
+local caducusButton = createContentButton(container3, 42, "FE CADUCUS R6")
+local caducusUpgButton = createContentButton(container3, 76, "Caducus UPG")
+local feOculusButton = createContentButton(container3, 110, "FE Oculus")
+local feSteveButton = createContentButton(container3, 144, "FE Steve")
+local feHandButton = createContentButton(container3, 178, "FE🖐️ (Converted by me)")
+local grabKnifeButton = createContentButton(container3, 212, "FE GRAB KNIFE")
+local ak47Button = createContentButton(container3, 246, "FE AK 47")
+local jeffJumpButton = createContentButton(container3, 280, "FE Jeff the killer jumpscare")
+local fakeVrButton = createContentButton(container3, 314, "FE Fake Vr")
+local invincFlyV2Button = createContentButton(container3, 348, "FE İnvincible fly v2")
+
+-- SEKME 4 (Games)
+local evadeButton = createContentButton(container4, 8, "evade")
+local brainrotButton = createContentButton(container4, 42, "Steal a Brainrot")
+local brookhavenButton = createContentButton(container4, 76, "Brookhaven")
+local doorsButton = createContentButton(container4, 110, "Doors 🚪")
+
+-- Evade Alt Ekran Geçişleri
+evadeButton.Activated:Connect(function()
+    container4.Visible = false
+    evadeSubScreen.Visible = true
+end)
+
+backButton.Activated:Connect(function()
+    evadeSubScreen.Visible = false
+    container4.Visible = true
+end)
+
+-- Steal a Brainrot Alt Ekran Geçişleri
+brainrotButton.Activated:Connect(function()
+    container4.Visible = false
+    brainrotSubScreen.Visible = true
+end)
+
+brainrotBackButton.Activated:Connect(function()
+    brainrotSubScreen.Visible = false
+    container4.Visible = true
+end)
+
+-- Brookhaven Alt Ekran Geçişleri
+brookhavenButton.Activated:Connect(function()
+    container4.Visible = false
+    brookhavenSubScreen.Visible = true
+end)
+
+brookhavenBackButton.Activated:Connect(function()
+    brookhavenSubScreen.Visible = false
+    container4.Visible = true
+end)
+
+-- Doors Alt Ekran Geçişleri
+doorsButton.Activated:Connect(function()
+    container4.Visible = false
+    doorsSubScreen.Visible = true
+end)
+
+doorsBackButton.Activated:Connect(function()
+    doorsSubScreen.Visible = false
+    container4.Visible = true
+end)
+
+-- Şimşek Renk Döngüsü
+local globalEffectConnection
+globalEffectConnection = RunService.RenderStepped:Connect(function()
+    if mainFrame and mainFrame.Parent then
+        local hue = (tick() * 0.5) % 1
+        local activeColor = Color3.fromHSV(hue, 1, 1)
+        
+        for _, strokeObj in ipairs(animatedStrokes) do
+            if strokeObj and strokeObj.Parent then
+                strokeObj.Color = activeColor
+            end
+        end
+        
+        if bgLightning and bgLightningGlow then
+            bgLightning.TextColor3 = activeColor
+            bgLightningGlow.TextColor3 = activeColor
+        end
+    else
+        globalEffectConnection:Disconnect()
+    end
+end)
+
+ToggleButton.Activated:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
+
+-- KOMUTLAR VE BAĞLANTILAR
+invisButton.Activated:Connect(function()
+    invisButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Invisible-script-20557"))() end)
+    task.wait(1) invisButton.Text = "  GÖRÜNMEZLİK (Invisibility)"
+end)
+
+flyButton.Activated:Connect(function()
+    flyButton.Text = "  UÇUŞ AKTİF!"
+    pcall(function() loadstring(game:HttpGet("https://pastefy.app/WJbA9BZ2/raw"))() end)
+    task.wait(1) flyButton.Text = "  UÇ (FLY)"
+end)
+
+flyV1Button.Activated:Connect(function()
+    flyV1Button.Text = "  UÇMA V1 AKTİF!"
+    pcall(function() loadstring("\108\111\97\100\115\116\114\105\110\103\40\103\97\109\101\58\72\116\116\112\71\101\116\40\40\39\104\116\116\112\115\58\47\47\103\105\115\116\46\103\105\116\104\117\98\117\115\101\100\99\111\110\116\101\110\116\46\99\111\109\47\109\101\111\122\111\110\101\89\84\47\98\102\48\51\55\100\102\102\57\102\48\97\55\48\48\49\55\51\48\52\100\100\100\54\55\102\100\99\100\51\55\47\114\97\119\47\101\49\52\101\55\52\102\50\50\53\98\48\54\48\102\102\53\50\51\51\52\51\99\102\51\48\98\55\56\55\48\55\52\101\98\51\99\53\100\50\47\97\114\101\105\111\117\115\37\50\53\50\48\120\37\50\53\50\48\102\108\121\37\50\53\50\48\50\37\50\53\50\48\111\98\102\108\117\99\97\116\111\114\39\41\44\116\114\117\101\41\41\40\41\10\10")() end)
+    task.wait(1) flyV1Button.Text = "  UÇMA V1"
+end)
+
+flyV2Button.Activated:Connect(function()
+    flyV2Button.Text = "  UÇMA V2 AKTİF!"
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Better-Fly-GUI-44304"))() end)
+    task.wait(1) flyV2Button.Text = "  UÇMA V2"
+end)
+
+touchFlyButton.Activated:Connect(function()
+    touchFlyButton.Text = "  AKTİF EDİLDİ!"
+    pcall(function() loadstring(game:HttpGet(('https://raw.githubusercontent.com/0Ben1/fe/main/obf_rf6iQURzu1fqrytcnLBAvW34C9N55kS9g9G3CKz086rC47M6632sEd4ZZYB0AYgV.lua.txt'),true))() end)
+    task.wait(1) touchFlyButton.Text = "  dokunup uçurma"
+end)
+
+antiTouchFlyButton.Activated:Connect(function()
+    antiTouchFlyButton.Text = "  ANTİ-FLING AKTİF!"
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-anti-fling-script-241540"))() end)
+    task.wait(1) antiTouchFlyButton.Text = "  anti dokunup uçma"
+end)
+
+f3xButton.Activated:Connect(function()
+    f3xButton.Text = "  F3X YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://pastefy.app/CNCCvqwd/raw"))() end)
+    task.wait(1) f3xButton.Text = "  F3X"
+end)
+
+keyboardButton.Activated:Connect(function()
+    keyboardButton.Text = "  keyboard YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/advxzivhsjjdhxhsidifvsh/mobkeyboard/main/main.txt", true))() end)
+    task.wait(1) keyboardButton.Text = "  Keyboard"
+end)
+
+R6Button.Activated:Connect(function()
+    R6Button.Text = "  R6 Converter YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet(('https://raw.githubusercontent.com/debug420/Ez-Industries-Launcher-Data/master/Launcher.lua'),true))() end)
+    task.wait(1) R6Button.Text = "  R6 Converter"
+end)
+
+wallButton.Activated:Connect(function()
+    wallButton.Text = "  WallHop YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Auto-Wallhop-243056"))() end)
+    task.wait(1) wallButton.Text = "  WallHop"
+end)
+
+noclipButton.Activated:Connect(function()
+    player2:GetChildren()
+    for _, parts in ipairs ((player2:GetChildren())) do
+        if parts:IsA("BasePart") then
+            parts.CanCollide = false
+            parts.CanQuery = false
+            parts.CanTouch = false
+        end
+    end
+end)
+
+local fullBrightActive = false
+local brightConnection
+
+fullBrightButton.Activated:Connect(function()
+    fullBrightActive = not fullBrightActive
+    
+    if fullBrightActive then
+        fullBrightButton.Text = "  ☀️ FULL BRIGHT [AÇIK]"
+        fullBrightButton.TextColor3 = Color3.fromRGB(0, 255, 120)
+        
+        Lighting.Brightness = 2
+        Lighting.ClockTime = 14
+        Lighting.FogEnd = 100000
+        Lighting.GlobalShadows = false
+        
+        for _, v in pairs(Lighting:GetChildren()) do
+            if v:IsA("PostEffect") then
+                v.Enabled = false
+            end
+        end
+        
+        brightConnection = RunService.RenderStepped:Connect(function()
+            if fullBrightActive then
+                Lighting.Brightness = 2
+                Lighting.ClockTime = 14
+                Lighting.GlobalShadows = false
+                Lighting.FogEnd = 100000
+            end
+        end)
+    else
+        fullBrightButton.Text = "  ☀️ FULL BRIGHT (Gece Görüşü)"
+        fullBrightButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+        
+        if brightConnection then
+            brightConnection:Disconnect()
+            brightConnection = nil
+        end
+        
+        Lighting.Brightness = 1
+        Lighting.ClockTime = 12
+        Lighting.GlobalShadows = true
+        Lighting.FogEnd = 10000
+    end
+end)
+
+local espActive = false
+local activeDrawings = {}
+
+local function removeAllEsp()
+    for p, comps in pairs(activeDrawings) do
+        for _, drawing in pairs(comps) do
+            pcall(function()
+                drawing.Visible = false
+                drawing:Remove()
+            end)
+        end
+    end
+    activeDrawings = {}
+end
+
+boxEspButton.Activated:Connect(function()
+    espActive = not espActive
+    
+    if espActive then
+        boxEspButton.Text = "  ⚡ 3D ESP + TRACER [AÇIK]"
+        boxEspButton.TextColor3 = Color3.fromRGB(0, 255, 120)
+        
+        task.spawn(function()
+            while espActive do
+                for _, otherPlayer in ipairs(Players:GetPlayers()) do
+                    if not espActive then break end
+                    
+                    if otherPlayer ~= player and otherPlayer.Character and otherPlayer.Character:FindFirstChild("HumanoidRootPart") and otherPlayer.Character:FindFirstChild("Humanoid") and otherPlayer.Character.Humanoid.Health > 0 then
+                        local char = otherPlayer.Character
+                        local hrp = char.HumanoidRootPart
+                        
+                        if not activeDrawings[otherPlayer] then
+                            local components = {}
+                            for i = 1, 5 do
+                                local line = Drawing.new("Line")
+                                line.Visible = false
+                                line.Thickness = 2
+                                table.insert(components, line)
+                            end
+                            activeDrawings[otherPlayer] = components
+                        end
+                        
+                        local rootPos, onScreen = Camera:WorldToViewportPoint(hrp.Position)
+                        local comps = activeDrawings[otherPlayer]
+                        
+                        if onScreen and comps then
+                            local head = char:FindFirstChild("Head")
+                            local leg = hrp.Position - Vector3.new(0, 3, 0)
+                            
+                            local headPos = Camera:WorldToViewportPoint(head and head.Position or hrp.Position + Vector3.new(0, 2, 0))
+                            local legPos = Camera:WorldToViewportPoint(leg)
+                            
+                            local height = math.abs(headPos.Y - legPos.Y)
+                            local width = height / 2
+                            
+                            local x = rootPos.X - width / 2
+                            local y = headPos.Y
+                            local dynamicColor = Color3.fromHSV((tick() * 0.4) % 1, 1, 1)
+                            
+                            comps[1].From = Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y)
+                            comps[1].To = Vector2.new(rootPos.X, legPos.Y)
+                            comps[1].Color = dynamicColor
+                            comps[1].Visible = true
+                            
+                            comps[2].From = Vector2.new(x, y) comps[2].To = Vector2.new(x + width * 0.3, y)
+                            comps[3].From = Vector2.new(x, y) comps[3].To = Vector2.new(x, y + height * 0.3)
+                            
+                            comps[4].From = Vector2.new(x + width, y + height) comps[4].To = Vector2.new(x + width - width * 0.3, y + height)
+                            comps[5].From = Vector2.new(x + width, y + height) comps[5].To = Vector2.new(x + width, y + height - height * 0.3)
+                            
+                            for i = 2, 5 do
+                                comps[i].Visible = true
+                                comps[i].Color = dynamicColor
+                            end
+                        else
+                            if comps then
+                                for _, l in ipairs(comps) do l.Visible = false end
+                            end
+                        end
+                    else
+                        if activeDrawings[otherPlayer] then
+                            for _, l in ipairs(activeDrawings[otherPlayer]) do l.Visible = false end
+                        end
+                    end
+                end
+                task.wait()
+            end
+            removeAllEsp()
+        end)
+    else
+        boxEspButton.Text = "  ⚡ HIZLI & PARLAK 3D ESP + TRACER"
+        boxEspButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+        removeAllEsp()
+    end
+end)
+
+ghostHubButton.Activated:Connect(function()
+    ghostHubButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ghost-hub-keyless-65732"))() end)
+    task.wait(1) ghostHubButton.Text = "  GHOST HUB"
+end)
+
+lfsHUBButton.Activated:Connect(function()
+    lfsHUBButton.Text = "  LFSHUB YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://pastefy.app/5ugET87B/raw"))() end)
+    task.wait(1) lfsHUBButton.Text = "  lfsHUB"
+end)
+
+reanimateButton.Activated:Connect(function()
+    reanimateButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Uhhhhhh-Reanimate-Made-by-Steve-89900"))() end)
+    task.wait(1) reanimateButton.Text = "  uhhhhhh reanimate"
+end)
+
+myxHubButton.Activated:Connect(function()
+    myxHubButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-NyxMods-Universal-245609"))() end)
+    task.wait(1) myxHubButton.Text = "  MYX HUB"
+end)
+
+lalolHubButton.Activated:Connect(function()
+    lalolHubButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Infinite-Yield-6.4.1-PlayGround-LALOL-HUB-239074"))() end)
+    task.wait(1) lalolHubButton.Text = "  lalol hub backdoor"
+end)
+
+feHumanHubButton.Activated:Connect(function()
+    feHumanHubButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/UP-Just-a-baseplate.-fe-human-hub-71910"))() end)
+    task.wait(1) feHumanHubButton.Text = "  FE human Hub"
+end)
+
+ultimateTrollingButton.Activated:Connect(function()
+    ultimateTrollingButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-ULTIMATE-TROLLING-GUI-BY-FANCYKID-91109"))() end)
+    task.wait(1) ultimateTrollingButton.Text = "  ULTIMATE TROLLING GUI"
+end)
+
+fluidUniversalButton.Activated:Connect(function()
+    fluidUniversalButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fluid-Universal-240664"))() end)
+    task.wait(1) fluidUniversalButton.Text = "  fluid universal"
+end)
+
+coolButton.Activated:Connect(function()
+    coolButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/cfsmi2/c00lguiv1/refs/heads/main/Main.lua", true))() end)
+    task.wait(1) coolButton.Text = "  C00lGU1"
+end)
+
+-- Alt Ekran Buton Komutları
+codexKeyButton.Activated:Connect(function()
+    codexKeyButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/zirocant12-prog/CodexEvadeZiro/refs/heads/main/Evadescriptziro"))() end)
+    task.wait(1) codexKeyButton.Text = "  codex hub key:imgayirl"
+end)
+
+ICEHUBButton.Activated:Connect(function()
+    ICEHUBButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMael7/NewIceHub/main/Brookhaven"))() end)
+    task.wait(1) ICEHUBButton.Text = "  ICEHUB"
+end)
+
+SANDERButton.Activated:Connect(function()
+    SANDERButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/IceMael7/NewIceHub/main/Brookhaven"))() end)
+    task.wait(1) SANDERButton.Text = "  SanderX"
+end)
+
+whakizashiButton.Activated:Connect(function()
+    whakizashiButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/scv8contact-cpu/Whakizashi-hub-x/refs/heads/main/WhakizashiHubX-Evade"))() end)
+    task.wait(1) whakizashiButton.Text = "  Whakizashi HUB"
+end)
+
+whakizashi2Button.Activated:Connect(function()
+    whakizashiButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/sccv8/WhakizashiX/refs/heads/main/old%20whakizashi.txt"))() end)
+    task.wait(1) whakizashi2Button.Text = "  Whakizashi HUB V2"
+end)
+
+voidButton.Activated:Connect(function()
+    voidButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/RequideSync/V0ID/refs/heads/main/L0L/Evade.lua"))() end)
+    task.wait(1) voidButton.Text = "  void"
+end)
+
+luminaryButton.Activated:Connect(function()
+    luminaryButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Evade-Luminary-X-Rise-HUB-51816"))() end)
+    task.wait(1) luminaryButton.Text = "  luminary x rize hub"
+end)
+
+dhuutaiButton.Activated:Connect(function()
+    dhuutaiButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/diepcamvan123-star/DhuutaiScript-OP-HUB/refs/heads/main/Script-Made-by-DhuutaiScript"))() end)
+    task.wait(1) dhuutaiButton.Text = "  dhuutai hub"
+end)
+
+skyboxGuiButton.Activated:Connect(function()
+    skyboxGuiButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://pastebin.com/raw/NLBH6S1K"))() end)
+    task.wait(1) skyboxGuiButton.Text = "  skybox GUI"
+end)
+
+lyraPanelButton.Activated:Connect(function()
+    lyraPanelButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/notpoiu/mspaint/main/main.lua"))() end)
+    task.wait(1) lyraPanelButton.Text = "  lyrapanel"
+end)
+
+msPaintButton.Activated:Connect(function()
+    msPaintButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/notpoiu/mspaint/main/main.lua"))() end)
+    task.wait(1) msPaintButton.Text = "  MS paint"
+end)
+
+-- Magnet Buton Komutu (Yeni)
+magnetButton.Activated:Connect(function()
+    magnetButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/MrNeRD0/Doors-Hack/main/MagnetByNerd.lua"))() end)
+    task.wait(1) magnetButton.Text = "  Magnet"
+end)
+
+banHammerButton.Activated:Connect(function()
+    banHammerButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Ban-Hammer-Script-58232"))() end)
+    task.wait(1) banHammerButton.Text = "  BAN HAMMER"
+end)
+
+caducusButton.Activated:Connect(function()
+    caducusButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-FE-caducus-check-description-73933"))() end)
+    task.wait(1) caducusButton.Text = "  FE CADUCUS R6"
+end)
+
+caducusUpgButton.Activated:Connect(function()
+    caducusUpgButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://pastefy.app/dhGnpaOF/raw"))() end)
+    task.wait(1) caducusUpgButton.Text = "  Caducus UPG"
+end)
+
+feOculusButton.Activated:Connect(function()
+    feOculusButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/Oculus"))() end)
+    task.wait(1) feOculusButton.Text = "  FE Oculus"
+end)
+
+feSteveButton.Activated:Connect(function()
+    feSteveButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Fe-Steve-99508"))() end)
+    task.wait(1) feSteveButton.Text = "  FE Steve"
+end)
+
+feHandButton.Activated:Connect(function()
+    feHandButton.Text = "  FE🖐️ AKTİF EDİLDİ!"
+    pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/hand"))()
+    end)
+    task.wait(1)
+    feHandButton.Text = "  FE🖐️ (Converted by me)"
+end)
+
+grabKnifeButton.Activated:Connect(function()
+    grabKnifeButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Client-Replication-Grab-Knife-V4-27394"))() end)
+    task.wait(1) grabKnifeButton.Text = "  FE GRAB KNIFE"
+end)
+
+ak47Button.Activated:Connect(function()
+    ak47Button.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-EPIC-FE-AK47-5040"))() end)
+    task.wait(1) ak47Button.Text = "  FE AK 47"
+end)
+
+jeffJumpButton.Activated:Connect(function()
+    jeffJumpButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/TheqopThe/robax/refs/heads/main/jumpscare.lua"))() end)
+    task.wait(1) jeffJumpButton.Text = "  FE Jeff the killer jumpscare"
+end)
+
+fakeVrButton.Activated:Connect(function()
+    fakeVrButton.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet('https://rawusercontent.com/0Ben1/fe./main/Wow%202'))() end)
+    task.wait(1) fakeVrButton.Text = "  FE Fake Vr"
+end)
+
+invincFlyV2Button.Activated:Connect(function()
+    invincFlyV2Button.Text = "  YÜKLENİYOR..."
+    pcall(function() loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-invincible-fly-V2-218724"))() end)
+    task.wait(1) invincFlyV2Button.Text = "  FE İnvincible fly v2"
+end)
+
+-- EKRANDAN DIŞARI ÇIKMAYAN (CLAMPED) SÜRÜKLEME MİMARİSİ
+local function makeDraggableClamped(object, targetToDrag)
+    local dragging, dragInput, dragStart, startPos
+    
+    object.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = targetToDrag.AbsolutePosition
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                end
+            end)
+        end
+    end)
+    
+    object.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+            dragInput = input
+        end
+    end)
+    
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            local newX = startPos.X + delta.X
+            local newY = startPos.Y + delta.Y
+            
+            local viewportSize = Camera.ViewportSize
+            local targetSize = targetToDrag.AbsoluteSize
+            
+            newX = math.clamp(newX, 0, viewportSize.X - targetSize.X)
+            newY = math.clamp(newY, 0, viewportSize.Y - targetSize.Y)
+            
+            targetToDrag.Position = UDim2.new(0, newX, 0, newY)
+        end
+    end)
+end
+
+makeDraggableClamped(topBar, mainFrame)
+makeDraggableClamped(toggleContainer, toggleContainer)
+
+--imported by ram
+-- FPS/MS sayacının hemen yanına eklenecek Işık Butonu
+local lightsToggleButton = Instance.new("TextButton")
+lightsToggleButton.Name = "LightsToggleButton"
+lightsToggleButton.Size = UDim2.new(0, 50, 0, 24)
+lightsToggleButton.Position = UDim2.new(0, 300, 0, 5) -- Konumunu kendine göre ayarlayabilirsin
+lightsToggleButton.BackgroundColor3 = Color3.fromRGB(20, 5, 25)
+lightsToggleButton.BackgroundTransparency = 0.2
+lightsToggleButton.Font = Enum.Font.GothamBold
+lightsToggleButton.Text = "✨ Işık"
+lightsToggleButton.TextColor3 = Color3.fromRGB(0, 255, 120)
+lightsToggleButton.TextSize = 9
+lightsToggleButton.ZIndex = 56
+lightsToggleButton.Parent = topBar
+
+local ltbCorner = Instance.new("UICorner")
+ltbCorner.CornerRadius = UDim.new(0, 6)
+ltbCorner.Parent = lightsToggleButton
+
+local ltbStroke = Instance.new("UIStroke")
+ltbStroke.Thickness = 1.5
+ltbStroke.Parent = lightsToggleButton
+table.insert(animatedStrokes, ltbStroke)
+
+local lightsActive = true
+lightsToggleButton.Activated:Connect(function()
+    lightsActive = not lightsActive
+
+    if lightsActive then
+        lightsToggleButton.Text = "✨ Işık"
+        lightsToggleButton.TextColor3 = Color3.fromRGB(0, 255, 120)
+        table.insert(animatedStrokes, mainStroke)
+        table.insert(animatedStrokes, scStroke)
+        table.insert(animatedStrokes, ltbStroke)
+    else
+        lightsToggleButton.Text = "✨ Kapalı"
+        lightsToggleButton.TextColor3 = Color3.fromRGB(255, 50, 80)
+
+        -- Işıklar kapandığında renklerin sabit gri kalması için
+        animatedStrokes = {}
+        mainStroke.Color = Color3.fromRGB(60, 60, 60)
+        scStroke.Color = Color3.fromRGB(60, 60, 60)
+        ltbStroke.Color = Color3.fromRGB(60, 60, 60)
+        bgLightning.TextColor3 = Color3.fromRGB(40, 40, 40)
+        bgLightningGlow.TextColor3 = Color3.fromRGB(40, 40, 40)
+    end
+end)
+
+RunService.RenderStepped:Connect(function()
+    if mainFrame and mainFrame.Parent then
+        -- BURAYI EKLE: Eğer ışıklar açıksa renk değiştir, kapalıysa değiştirme
+        if lightsActive then
+            local hue = (tick() * 0.5) % 1
+            local activeColor = Color3.fromHSV(hue, 1, 1)
+
+            for _, strokeObj in ipairs(animatedStrokes) do
+                if strokeObj and strokeObj.Parent then
+                    strokeObj.Color = activeColor
+                end
+            end
+
+            if bgLightning and bgLightningGlow then
+                bgLightning.TextColor3 = activeColor
+                bgLightningGlow.TextColor3 = activeColor
+            end
+        end
+    end
+end)
+
+
+
+
+-- coded by ram
+local fileName = "ToggleContainerIMAGE"
+local imageUrl = "https://i.postimg.cc/13jnDhpr/IMG-2519.jpg"
+
+if not isfile(fileName) then
+    writefile(fileName, game:HttpGet(imageUrl))
+end
+
+local customAssetId = getcustomasset(fileName)
+
+local imageButton = game.Players.LocalPlayer.PlayerGui.BlackVortexV2Menu.ToggleContainer.ToggleButton
+imageButton.Image = customAssetId
+
+-- coded by ram (still)
+local fileName = "BackroundImage"
+local imageUrl = "https://i.postimg.cc/6Qj5Zdn5/IMG-2531.jpg"
+
+if not isfile(fileName) then
+    writefile(fileName, game:HttpGet(imageUrl))
+end
+
+local customAssetId = getcustomasset(fileName)
+
+local imageButton = game.Players.LocalPlayer.PlayerGui.BlackVortexV2Menu.MainFrame.bgimage
+
+imageButton.Image = customAssetId
